@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Về GDAT Group — Ban Lãnh đạo, tầm nhìn và hạ tầng số quốc gia." />
+  <title>Về chúng tôi — GDAT Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .page-hero { padding: 2rem 0 3rem; }
+    .page-hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.5rem, 4vw, 2.25rem); margin-top: 0.5rem; }
+    .content-block { max-width: 720px; margin: 0 auto; padding: 2rem 0 3rem; }
+    .content-block p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+    .leadership-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+    .leader-card { padding: 1.5rem; text-align: center; transition: border-color 0.3s; }
+    .leader-card:hover { border-color: var(--green-border) !important; }
+    .leader-avatar {
+      width: 72px; height: 72px; margin: 0 auto 1rem; border-radius: 50%;
+      background: linear-gradient(135deg, #0a2818, #14532d);
+      border: 2px solid var(--green-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; color: var(--green);
+    }
+    .leader-card h3 { font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .leader-card p { font-size: 0.75rem; color: var(--muted); margin: 0; }
+    @media (max-width: 768px) { .leadership-grid { grid-template-columns: 1fr; } }
+  </style>
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+
+  <div class="galaxy-bg">
+    <div class="stars-layer stars-1"></div>
+    <div class="stars-layer stars-2"></div>
+    <div class="stars-layer stars-3"></div>
+  </div>
+  <div class="scene-3d-bg" id="scene3d"></div>
+
+  <div class="page-chrome">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <a href="tel:1900xxxx"><i class="fa-solid fa-phone"></i><span data-i18n="top.hotline">Hotline: 1900 xxxx</span></a>
+        <a href="mailto:support@gdatgroup.vn" class="hide-mobile"><i class="fa-solid fa-envelope"></i><span data-i18n="top.email">support@gdatgroup.vn</span></a>
+      </div>
+      <div class="top-bar-right">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="vi" type="button">VN</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+        <a href="#" class="portal-link"><i class="fa-solid fa-lock"></i> <span data-i18n="top.portal">Cổng đăng nhập</span></a>
+      </div>
+    </div>
+    <header class="site-header scrolled">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-dragon"></i></div>
+          <div class="logo-text">GDAT GROUP<span>DIGITAL ECOSYSTEM</span></div>
+        </a>
+        <nav class="main-nav">
+          <div class="nav-item"><a href="index.html" class="nav-link" data-i18n="nav.home">Trang chủ</a></div>
+          <div class="nav-item"><a href="about.html" class="nav-link active" data-i18n="nav.about">Về chúng tôi</a></div>
+          <div class="nav-item"><a href="index.html#ecosystem" class="nav-link" data-i18n="nav.ecosystem">Hệ sinh thái</a></div>
+          <div class="nav-item"><a href="index.html#projects" class="nav-link" data-i18n="nav.projects">Dự án</a></div>
+          <div class="nav-item"><a href="index.html#esg" class="nav-link" data-i18n="nav.esg">ESG</a></div>
+          <div class="nav-item"><a href="index.html#news" class="nav-link" data-i18n="nav.news">Tin tức</a></div>
+          <div class="nav-item"><a href="index.html#footer" class="nav-link" data-i18n="nav.contact">Liên hệ</a></div>
+        </nav>
+        <div class="header-actions">
+          <button class="btn-search" type="button" data-search-open><i class="fa-solid fa-magnifying-glass"></i></button>
+          <a href="index.html#footer" class="btn-cta" data-i18n="nav.partner">Trở thành Đối tác</a>
+          <button class="menu-toggle" type="button"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <nav class="mobile-nav">
+    <a href="index.html" data-i18n="nav.home">Trang chủ</a>
+    <a href="about.html" data-i18n="nav.about">Về chúng tôi</a>
+    <a href="index.html#ecosystem" data-i18n="nav.ecosystem">Hệ sinh thái</a>
+    <a href="index.html#footer" data-i18n="nav.contact">Liên hệ</a>
+  </nav>
+
+  <div class="search-modal" id="searchModal">
+    <button class="search-close" type="button" data-search-close><i class="fa-solid fa-xmark"></i></button>
+    <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="searchInput" data-i18n-placeholder="search.placeholder" /></div>
+  </div>
+
+  <main class="page-content-3d">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html" data-i18n="nav.home">Trang chủ</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span data-i18n="nav.about">Về chúng tôi</span>
+      </nav>
+    </div>
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-label" data-i18n="about.label">Về chúng tôi</div>
+        <h1 data-i18n="about.title">Thông điệp từ Ban Lãnh đạo</h1>
+      </div>
+    </section>
+
+    <section class="container content-block">
+      <p>GDAT Group là tập đoàn công nghệ đa ngành, tập trung xây dựng <strong>hạ tầng số quốc gia</strong> và mở rộng hệ sinh thái sản phẩm vươn tầm quốc tế.</p>
+      <p>Với các nền tảng chủ lực như <a href="https://vncheck.com" target="_blank" rel="noopener" style="color:var(--green);">VN Check</a>, Sow., G6 và VDS, chúng tôi giải quyết bài toán logistics, nông nghiệp, bất động sản và tuân thủ quốc tế.</p>
+      <blockquote class="about-quote" data-i18n="about.quote">"Chúng tôi tin rằng hạ tầng số là nền tảng của quốc gia thịnh vượng."</blockquote>
+      <a href="index.html#ecosystem" class="btn-cta" style="display:inline-flex;margin-top:1rem;"><i class="fa-solid fa-globe"></i> Khám phá Hệ sinh thái 3D</a>
+    </section>
+
+    <section class="section" id="leadership">
+      <div class="container">
+        <h2 class="section-title">Ban Lãnh đạo</h2>
+        <p class="section-desc">Đội ngũ điều hành đa lĩnh vực công nghệ, tài chính và ESG.</p>
+        <div class="leadership-grid">
+          <article class="leader-card glass-panel">
+            <div class="leader-avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <h3>Chủ tịch HĐQT</h3>
+            <p>Định hướng chiến lược tập đoàn</p>
+          </article>
+          <article class="leader-card glass-panel">
+            <div class="leader-avatar"><i class="fa-solid fa-user-gear"></i></div>
+            <h3>Tổng Giám đốc</h3>
+            <p>Điều hành &amp; phát triển hệ sinh thái</p>
+          </article>
+          <article class="leader-card glass-panel">
+            <div class="leader-avatar"><i class="fa-solid fa-microchip"></i></div>
+            <h3>Giám đốc Công nghệ</h3>
+            <p>AI, Blockchain &amp; hạ tầng số</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding:1.5rem 0;">
+        <span data-i18n="footer.copy">© 2026 GDAT Group.</span>
+        <a href="index.html" style="color:var(--green);">← Trang chủ</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="ai-assistant" type="button"><span class="ai-tooltip" data-i18n="ai.tooltip">Trợ lý AI</span><i class="fa-solid fa-dragon"></i></button>
+
+  <script src="assets/js/main.js" defer></script>
+  <script type="module">
+    import { initSceneBackground } from './assets/js/scene-bg.js';
+    initSceneBackground(document.getElementById('scene3d'), { mode: 'orbit' });
+  </script>
+</body>
+</html>

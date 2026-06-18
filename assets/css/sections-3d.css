@@ -1,0 +1,394 @@
+/* ── Nền scroll + panel 3D nội dung ── */
+.page-sections {
+  position: relative;
+  z-index: 5;
+  background: transparent;
+  overflow: hidden;
+}
+
+.page-sections-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.page-sections-3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.page-sections-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.section-3d {
+  position: relative;
+}
+
+/* Perspective stage — toàn bộ grid nghiêng không gian 3D */
+.panel-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+
+/* ── Holo Panel: khối 3D có chiều sâu ── */
+.holo-panel {
+  position: relative;
+  transform-style: preserve-3d;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.holo-panel.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.holo-panel__layers {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+/* Các lớp độ sâu — tạo khối 3D thật */
+.holo-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(34, 197, 94, 0.12);
+  background: rgba(6, 14, 28, 0.65);
+  pointer-events: none;
+}
+
+.holo-layer--1 {
+  transform: translateZ(10px) scale(0.995);
+  opacity: 0.55;
+  border-color: rgba(34, 197, 94, 0.18);
+}
+
+.holo-layer--2 {
+  transform: translateZ(20px) scale(0.99);
+  opacity: 0.38;
+  border-color: rgba(34, 197, 94, 0.14);
+}
+
+.holo-layer--3 {
+  transform: translateZ(30px) scale(0.985);
+  opacity: 0.22;
+  border-color: rgba(68, 136, 255, 0.12);
+}
+
+/* Mặt trước — nội dung chính */
+.holo-panel__face {
+  position: relative;
+  z-index: 5;
+  transform: translateZ(42px);
+  padding: 1.75rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(8, 14, 28, 0.82);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 4px 0 rgba(34, 197, 94, 0.15),
+    0 12px 0 rgba(34, 197, 94, 0.06),
+    0 24px 40px rgba(0, 0, 0, 0.45),
+    0 0 30px rgba(34, 197, 94, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transform-style: preserve-3d;
+}
+
+.holo-panel:hover .holo-panel__face {
+  border-color: rgba(34, 197, 94, 0.55);
+  box-shadow:
+    0 4px 0 rgba(34, 197, 94, 0.25),
+    0 12px 0 rgba(34, 197, 94, 0.1),
+    0 32px 50px rgba(0, 0, 0, 0.5),
+    0 0 50px rgba(34, 197, 94, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Viền holographic quét sáng */
+.holo-panel__face::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.7) 0%,
+    transparent 35%,
+    transparent 65%,
+    rgba(68, 136, 255, 0.45) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.holo-panel:hover .holo-panel__face::before { opacity: 1; }
+
+.holo-panel__face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(34, 197, 94, 0.14) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.holo-panel:hover .holo-panel__face::after { opacity: 1; }
+
+/* Panel rộng (About text) */
+.holo-panel--wide .holo-panel__face {
+  padding: 2rem 2rem 2rem 2.25rem;
+}
+
+/* Counter — số nổi 3D */
+.counter-item.holo-panel .holo-panel__face {
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.counter-item .counter-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--green);
+  text-shadow: 0 0 24px rgba(34, 197, 94, 0.5);
+  transform: translateZ(8px);
+}
+
+/* Eco card */
+.eco-card.holo-panel .holo-panel__face {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 220px;
+}
+
+.eco-card h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Project card */
+.project-card.holo-panel .holo-panel__face {
+  padding: 0;
+  overflow: hidden;
+}
+
+.project-card .project-img {
+  transform: translateZ(16px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.project-card .project-body {
+  padding: 1.5rem;
+  transform: translateZ(20px);
+}
+
+/* News card */
+.news-card.holo-panel .holo-panel__face {
+  padding: 0;
+  overflow: hidden;
+}
+
+.news-card .news-body {
+  padding: 1.25rem;
+  transform: translateZ(16px);
+}
+
+/* ── CSS 3D shapes thay WebGL icon (nhẹ, không lag) ── */
+.holo-shape {
+  width: 48px;
+  height: 48px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: shapeSpin 8s linear infinite;
+  flex-shrink: 0;
+}
+
+.holo-shape::before,
+.holo-shape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  border: 1px solid var(--accent, #22c55e);
+  background: rgba(8, 20, 40, 0.8);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent, #22c55e) 40%, transparent);
+}
+
+.holo-shape--ico::before { transform: translateZ(12px) rotate(45deg) scale(0.7); }
+.holo-shape--ico::after  { transform: translateZ(0px) rotate(0deg) scale(0.85); opacity: 0.6; }
+
+.holo-shape--oct::before { transform: translateZ(14px) rotate(30deg); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+.holo-shape--oct::after  { transform: translateZ(0px); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); opacity: 0.5; }
+
+.holo-shape--torus::before {
+  border-radius: 50%;
+  transform: translateZ(14px) scale(0.75);
+  box-shadow: inset 0 0 8px var(--accent, #22c55e);
+}
+.holo-shape--torus::after {
+  border-radius: 50%;
+  transform: translateZ(0px) scale(0.9);
+  opacity: 0.4;
+}
+
+@keyframes shapeSpin {
+  from { transform: rotateX(20deg) rotateY(0deg); }
+  to   { transform: rotateX(20deg) rotateY(360deg); }
+}
+
+/* News thumb — vùng 3D lớn */
+.news-thumb-3d-wrap {
+  height: 160px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 80%, rgba(34,197,94,0.12), rgba(4,8,20,0.9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(18px);
+}
+
+.news-thumb-3d-wrap .holo-shape {
+  width: 72px;
+  height: 72px;
+}
+
+.news-thumb-3d-wrap .thumb-label {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  transform: translateZ(24px);
+}
+
+/* ESG — CSS wireframe, không WebGL */
+.esg-banner {
+  position: relative;
+  overflow: hidden;
+  background: #02020a !important;
+  background-image: none !important;
+}
+
+.esg-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 70% 50%, rgba(34, 197, 94, 0.12), transparent),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(34,197,94,0.04) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(34,197,94,0.04) 40px);
+  animation: esgGridDrift 20s linear infinite;
+  z-index: 0;
+}
+
+.esg-banner::after {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 40px rgba(34,197,94,0.03),
+    0 0 0 80px rgba(34,197,94,0.02),
+    inset 0 0 40px rgba(34,197,94,0.05);
+  animation: esgGlobeSpin 12s linear infinite;
+  z-index: 0;
+}
+
+@keyframes esgGridDrift {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to   { background-position: 0 0, 0 40px, 40px 0; }
+}
+
+@keyframes esgGlobeSpin {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to   { transform: translateY(-50%) rotate(360deg); }
+}
+
+.esg-banner .esg-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Vision */
+.vision-card .holo-panel__face h3 {
+  color: var(--green);
+  font-family: 'Orbitron', sans-serif;
+  margin-bottom: 0.75rem;
+}
+
+/* Section title glow */
+.section-3d .section-title {
+  text-shadow: 0 0 30px rgba(34, 197, 94, 0.15);
+}
+
+/* Partner 3D */
+.partner-logo {
+  transform-style: preserve-3d;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.partner-logo:hover {
+  transform: translateY(-4px) translateZ(12px);
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.15);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid rgba(34, 197, 94, 0.15);
+  box-shadow: 0 -20px 60px rgba(34, 197, 94, 0.03);
+}
+
+/* Tắt glass-panel cũ khi đã có holo */
+.holo-panel.glass-panel { backdrop-filter: none; }
+
+/* Mobile — giảm depth để nhẹ hơn */
+@media (max-width: 768px) {
+  .panel-stage { perspective: 900px; }
+  .holo-layer--3 { display: none; }
+  .holo-panel__face { transform: translateZ(24px); }
+  .holo-layer--2 { transform: translateZ(12px); }
+  .holo-layer--1 { transform: translateZ(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-shape, .esg-banner::before, .esg-banner::after { animation: none; }
+  .holo-panel { opacity: 1; transform: none; }
+}

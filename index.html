@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GDAT Group — Hạ tầng số, hệ sinh thái 3D, AI, Blockchain, ESG vươn tầm quốc tế." />
+  <title>GDAT Group — Hệ sinh thái Số hóa &amp; Chuyển đổi số</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/sections-3d.css" />
+  <link rel="stylesheet" href="assets/css/vision-planet.css" />
+  <link rel="stylesheet" href="assets/css/home-ref.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #22c55e;
+      --bg: #02020a;
+      --text: #e8e8e8;
+      --muted: #7a8499;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+    }
+
+    /* ── Galaxy background (CSS) ── */
+    .galaxy-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 120%, rgba(20,40,80,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 20% 30%, rgba(34,80,120,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 35% at 80% 20%, rgba(60,30,90,0.1) 0%, transparent 50%),
+        radial-gradient(ellipse 90% 60% at 50% 50%, #060612 0%, #02020a 70%, #000005 100%);
+    }
+
+    .stars-layer {
+      position: absolute;
+      inset: 0;
+      background-repeat: repeat;
+    }
+
+    .stars-1 {
+      background-image: radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,0.9), transparent),
+                        radial-gradient(1px 1px at 80px 120px, rgba(255,255,255,0.7), transparent),
+                        radial-gradient(1.5px 1.5px at 150px 60px, rgba(255,255,255,0.85), transparent),
+                        radial-gradient(1px 1px at 220px 180px, rgba(255,255,255,0.6), transparent),
+                        radial-gradient(1px 1px at 300px 40px, rgba(255,255,255,0.75), transparent);
+      background-size: 320px 200px;
+      animation: drift1 120s linear infinite;
+      opacity: 0.55;
+    }
+
+    .stars-2 {
+      background-image: radial-gradient(1px 1px at 50px 80px, rgba(200,220,255,0.8), transparent),
+                        radial-gradient(2px 2px at 130px 20px, rgba(255,255,255,0.9), transparent),
+                        radial-gradient(1px 1px at 200px 140px, rgba(255,255,255,0.5), transparent),
+                        radial-gradient(1.5px 1.5px at 280px 90px, rgba(180,210,255,0.7), transparent);
+      background-size: 360px 240px;
+      animation: drift2 180s linear infinite reverse;
+      opacity: 0.4;
+    }
+
+    .stars-3 {
+      background-image: radial-gradient(2px 2px at 100px 50px, rgba(255,255,255,0.35), transparent),
+                        radial-gradient(3px 3px at 250px 150px, rgba(150,180,255,0.2), transparent);
+      background-size: 500px 300px;
+      animation: drift1 240s linear infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes drift1 {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(-80px, -40px); }
+    }
+
+    @keyframes drift2 {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(60px, -30px); }
+    }
+
+    .twinkle-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .twinkle-stars span {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--d, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: var(--o, 0.6);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: var(--o, 0.6); transform: scale(1); }
+      50% { opacity: 0.15; transform: scale(0.6); }
+    }
+
+    #canvas-wrap canvas { display: block; width: 100%; height: 100%; }
+
+    .nav-star {
+      position: absolute; top: 50%;
+      transform: translateY(-50%); z-index: 30;
+      width: 56px; height: 56px;
+      border: 1px solid rgba(34,197,94,0.35);
+      background: rgba(8,12,24,0.75);
+      backdrop-filter: blur(12px);
+      color: var(--green); font-size: 1.35rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+
+    .nav-star:hover {
+      background: rgba(34,197,94,0.15);
+      border-color: var(--green);
+      box-shadow: 0 0 24px rgba(34,197,94,0.25);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .nav-star:active { transform: translateY(-50%) scale(0.95); }
+    .nav-star.left  { left: 1.5rem; }
+    .nav-star.right { right: 1.5rem; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--green);
+      border: 1px solid rgba(34,197,94,0.3);
+      background: rgba(34,197,94,0.08);
+      padding: 0.35rem 0.75rem;
+    }
+
+    .hint { font-size: 0.68rem; color: var(--muted); }
+
+    .title-stage {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 20;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 0 1.5rem 1.1rem;
+      pointer-events: none;
+      background: linear-gradient(0deg, rgba(2,2,10,0.92) 55%, transparent 100%);
+    }
+
+    .title-main {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1rem, 3vw, 1.65rem);
+      font-weight: 700; text-align: center;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .title-main.fade { opacity: 0; transform: translateY(8px); }
+
+    .title-desc {
+      font-size: 0.8rem; color: var(--muted);
+      text-align: center; max-width: 440px;
+      line-height: 1.6; margin-top: 0.5rem;
+      transition: opacity 0.4s 0.05s;
+    }
+
+    .title-desc.fade { opacity: 0; }
+
+    .dots {
+      display: flex; gap: 0.4rem; margin-top: 0.75rem;
+      pointer-events: auto;
+    }
+
+    .dot {
+      width: 24px; height: 3px;
+      background: rgba(255,255,255,0.12);
+      border: none; cursor: pointer; padding: 0;
+      transition: background 0.3s, width 0.3s;
+    }
+
+    .dot.active {
+      background: var(--green); width: 36px;
+      box-shadow: 0 0 8px rgba(34,197,94,0.45);
+    }
+
+    #loader {
+      position: fixed; inset: 0; z-index: 100;
+      background: var(--bg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1rem;
+      transition: opacity 0.6s, visibility 0.6s;
+    }
+
+    #loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .loader-ring {
+      width: 44px; height: 44px;
+      border: 2px solid rgba(34,197,94,0.15);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loader-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem; letter-spacing: 0.2em;
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    @media (max-width: 640px) {
+      .nav-star { width: 44px; height: 44px; font-size: 1.1rem; }
+      .nav-star.left  { left: 0.75rem; }
+      .nav-star.right { right: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="galaxy-bg">
+    <div class="stars-layer stars-1"></div>
+    <div class="stars-layer stars-2"></div>
+    <div class="stars-layer stars-3"></div>
+    <div class="twinkle-stars" id="twinkleStars"></div>
+  </div>
+
+  <!-- Site chrome -->
+  <div class="page-chrome">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <a href="tel:1900xxxx"><i class="fa-solid fa-phone"></i><span data-i18n="top.hotline">Hotline: 1900 xxxx</span></a>
+        <a href="mailto:support@gdatgroup.vn" class="hide-mobile"><i class="fa-solid fa-envelope"></i><span data-i18n="top.email">support@gdatgroup.vn</span></a>
+      </div>
+      <div class="top-bar-right">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="vi" type="button">VN</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+        <a href="#" class="portal-link"><i class="fa-solid fa-lock"></i> <span data-i18n="top.portal">Cổng đăng nhập nội bộ</span></a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-dragon"></i></div>
+          <div class="logo-text">GDAT GROUP<span>DIGITAL ECOSYSTEM</span></div>
+        </a>
+        <nav class="main-nav">
+          <div class="nav-item"><a href="index.html" class="nav-link active" data-i18n="nav.home">Trang chủ</a></div>
+          <div class="nav-item">
+            <a href="about.html" class="nav-link" data-i18n="nav.about">Về chúng tôi <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="mega-dropdown">
+              <a href="about.html">Giới thiệu tổng quan</a>
+              <a href="about.html#leadership">Ban Lãnh đạo</a>
+              <a href="index.html#vision">Tầm nhìn &amp; Sứ mệnh</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="#ecosystem" class="nav-link" data-i18n="nav.ecosystem">Hệ sinh thái <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="mega-dropdown">
+              <a href="#ecosystem">Carousel 3D — 8 thương hiệu</a>
+              <a href="https://vncheck.com" target="_blank" rel="noopener">VN Check</a>
+              <a href="#">Sow. — Nông nghiệp số</a>
+              <a href="#">G6 — Công nghệ lõi</a>
+            </div>
+          </div>
+          <div class="nav-item"><a href="#projects" class="nav-link" data-i18n="nav.projects">Dự án</a></div>
+          <div class="nav-item"><a href="#esg" class="nav-link" data-i18n="nav.esg">ESG</a></div>
+          <div class="nav-item"><a href="#news" class="nav-link" data-i18n="nav.news">Tin tức</a></div>
+          <div class="nav-item"><a href="#" class="nav-link" data-i18n="nav.careers">Tuyển dụng</a></div>
+          <div class="nav-item"><a href="#footer" class="nav-link" data-i18n="nav.contact">Liên hệ</a></div>
+        </nav>
+        <div class="header-actions">
+          <button class="btn-search" type="button" data-search-open><i class="fa-solid fa-magnifying-glass"></i></button>
+          <a href="#footer" class="btn-cta" data-i18n="nav.partner"><i class="fa-solid fa-handshake"></i> Trở thành Đối tác</a>
+          <button class="menu-toggle" type="button"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <nav class="mobile-nav">
+    <a href="index.html" data-i18n="nav.home">Trang chủ</a>
+    <a href="about.html" data-i18n="nav.about">Về chúng tôi</a>
+    <a href="#ecosystem" data-i18n="nav.ecosystem">Hệ sinh thái</a>
+    <a href="#projects" data-i18n="nav.projects">Dự án</a>
+    <a href="#esg" data-i18n="nav.esg">ESG</a>
+    <a href="#news" data-i18n="nav.news">Tin tức</a>
+    <a href="#footer" data-i18n="nav.contact">Liên hệ</a>
+  </nav>
+
+  <div class="search-modal" id="searchModal">
+    <button class="search-close" type="button" data-search-close><i class="fa-solid fa-xmark"></i></button>
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="Tìm kiếm..." />
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero 3D: Carousel hành tinh -->
+    <section class="hero-ecosystem" id="ecosystem">
+      <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">Đang tải hệ sinh thái 3D...</div>
+      </div>
+      <div id="canvas-wrap"></div>
+      <button class="nav-star left" id="btnPrev" aria-label="Trước"><i class="fa-solid fa-star"></i></button>
+      <button class="nav-star right" id="btnNext" aria-label="Tiếp"><i class="fa-solid fa-star"></i></button>
+      <div class="eco-hint">
+        <div class="badge">Hệ sinh thái GDAT</div>
+        <div class="hint">Click quả cầu · Kéo ngang · Tự chuyển 4.5s</div>
+      </div>
+      <div class="title-stage">
+        <div class="title-main" id="titleMain">Sow.</div>
+        <div class="title-desc" id="titleDesc">Nền tảng nông nghiệp số &amp; truy xuất nguồn gốc.</div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </section>
+
+    <div class="page-sections" id="pageSections">
+      <div class="page-sections-3d" id="sections3d"></div>
+      <div class="page-sections-inner">
+
+      <section class="section section-3d vision-showcase-section" id="vision">
+        <div class="container">
+          <div class="section-label" data-i18n="vision.label">Tầm nhìn &amp; Sứ mệnh</div>
+          <h2 class="section-title" data-i18n="vision.title">Định hướng phát triển bền vững</h2>
+          <p class="section-desc" data-i18n="vision.desc">GDAT Group cam kết xây dựng hạ tầng số quốc gia, kết nối công nghệ lõi với nhu cầu thực tiễn của doanh nghiệp và xã hội.</p>
+
+          <div class="vision-showcase">
+            <div class="vision-canvas-wrap" id="visionPlanetCanvas"></div>
+            <button type="button" class="vision-nav left" id="visionPrev" aria-label="Trước"><i class="fa-solid fa-star"></i></button>
+            <button type="button" class="vision-nav right" id="visionNext" aria-label="Tiếp"><i class="fa-solid fa-star"></i></button>
+            <div class="vision-showcase__footer">
+              <div class="vision-showcase__label" id="visionLabel">Trái Đất · Tầm nhìn</div>
+              <h3 class="vision-showcase__title" id="visionTitle">Tầm nhìn</h3>
+              <p class="vision-showcase__desc" id="visionDesc">Trở thành tập đoàn công nghệ hàng đầu Đông Nam Á.</p>
+              <div class="dots" id="visionDots"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-3d mock-section" id="about">
+        <div class="container">
+          <div class="mock-panel mock-leadership">
+            <div class="mock-leadership__main">
+              <div class="mock-leadership__copy">
+                <span class="mock-badge"><i class="fa-solid fa-circle"></i> <span data-i18n="about.label">Về chúng tôi</span></span>
+                <h2 class="mock-heading" data-i18n="about.title">Thông điệp từ <em>Ban Lãnh đạo</em></h2>
+                <blockquote class="mock-leadership__quote" data-i18n="about.quote">"Chúng tôi tin rằng hạ tầng số là nền tảng của quốc gia thịnh vượng."</blockquote>
+                <a href="about.html" class="mock-btn mock-btn--green"><span data-i18n="eco.link">Tìm hiểu thêm</span> <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+              <div class="mock-globe-stage" aria-hidden="true">
+                <div class="mock-globe"></div>
+                <div class="mock-globe-pedestal">
+                  <div class="mock-globe-pedestal__glow"></div>
+                  <div class="mock-globe-pedestal__ring mock-globe-pedestal__ring--2"></div>
+                  <div class="mock-globe-pedestal__ring"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mock-leadership__stats counter-grid">
+              <div class="mock-stat mock-stat--green">
+                <div class="mock-stat__icon"><i class="fa-solid fa-users"></i></div>
+                <div class="mock-stat__num counter-num" data-count="11" data-suffix="+">0</div>
+                <div class="mock-stat__label counter-label" data-i18n="counter.offices">Văn phòng đại diện</div>
+              </div>
+              <div class="mock-stat mock-stat--purple">
+                <div class="mock-stat__icon"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="mock-stat__num counter-num" data-count="34" data-suffix="%">0</div>
+                <div class="mock-stat__label counter-label" data-i18n="counter.growth">Tăng trưởng doanh thu/năm</div>
+              </div>
+              <div class="mock-stat mock-stat--blue">
+                <div class="mock-stat__icon"><i class="fa-solid fa-rocket"></i></div>
+                <div class="mock-stat__num counter-num" data-count="79" data-suffix="+">0</div>
+                <div class="mock-stat__label counter-label" data-i18n="counter.projects">Dự án công nghệ triển khai</div>
+              </div>
+              <div class="mock-stat mock-stat--orange">
+                <div class="mock-stat__icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="mock-stat__num counter-num" data-count="49" data-suffix="+">0</div>
+                <div class="mock-stat__label counter-label" data-i18n="counter.partners">Đối tác chiến lược</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-3d mock-section" id="core-eco">
+        <div class="container">
+          <span class="mock-badge"><i class="fa-solid fa-circle"></i> <span data-i18n="eco.label">Lĩnh vực cốt lõi</span></span>
+          <h2 class="mock-heading" data-i18n="eco.title">Hệ Sinh Thái Cốt Lõi</h2>
+          <div class="mock-eco-grid">
+            <article class="mock-panel mock-eco-card mock-eco-card--green">
+              <div class="mock-eco-card__icon-wrap">
+                <div class="mock-iso mock-iso-cube" aria-hidden="true"></div>
+              </div>
+              <div class="mock-eco-card__body">
+                <h3 data-i18n="eco.card1.title">Hạ tầng Số &amp; Công nghệ Lõi</h3>
+                <p data-i18n="eco.card1.desc">AI, IoT, Hyperledger Fabric, Regulatory Sandbox.</p>
+                <a href="#ecosystem" class="mock-link"><span data-i18n="eco.link">Tìm hiểu thêm</span> <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="mock-panel mock-eco-card mock-eco-card--blue">
+              <div class="mock-eco-card__icon-wrap">
+                <div class="mock-iso mock-iso-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <div class="mock-eco-card__body">
+                <h3 data-i18n="eco.card2.title">Chuỗi Cung Ứng &amp; Logistics</h3>
+                <p data-i18n="eco.card2.desc">Bullwhip effect, SPS, TBT, EUDR, IUU.</p>
+                <a href="https://vncheck.com" target="_blank" rel="noopener" class="mock-link"><span data-i18n="eco.link">Tìm hiểu thêm</span> <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="mock-panel mock-eco-card mock-eco-card--purple">
+              <div class="mock-eco-card__icon-wrap">
+                <div class="mock-iso mock-iso-chip" aria-hidden="true"></div>
+              </div>
+              <div class="mock-eco-card__body">
+                <h3 data-i18n="eco.card3.title">Nông nghiệp &amp; Dược liệu</h3>
+                <p data-i18n="eco.card3.desc">Truy xuất nguồn gốc, Global GAP.</p>
+                <a href="#ecosystem" class="mock-link"><span data-i18n="eco.link">Tìm hiểu thêm</span> <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+            <article class="mock-panel mock-eco-card mock-eco-card--orange">
+              <div class="mock-eco-card__icon-wrap">
+                <div class="mock-iso mock-iso-city" aria-hidden="true"><span></span><span></span><span></span></div>
+              </div>
+              <div class="mock-eco-card__body">
+                <h3 data-i18n="eco.card4.title">Bất động sản &amp; Hạ tầng</h3>
+                <p data-i18n="eco.card4.desc">KCN, dân dụng, thủy điện, trạm thủy nông.</p>
+                <a href="#projects" class="mock-link"><span data-i18n="eco.link">Tìm hiểu thêm</span> <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-3d mock-section" id="projects">
+        <div class="container">
+          <div class="mock-section-header">
+            <div>
+              <span class="mock-badge"><i class="fa-solid fa-circle"></i> <span data-i18n="projects.label">Dự án trọng điểm</span></span>
+              <h2 class="mock-heading" data-i18n="projects.title">Dự án &amp; Cập nhật</h2>
+            </div>
+            <div class="mock-nav-arrows">
+              <button type="button" data-slider-prev aria-label="Trước"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" data-slider-next aria-label="Tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="mock-projects-grid mock-projects-slider">
+            <div class="mock-projects-track projects-track">
+              <article class="mock-panel mock-project-card mock-project-card--green project-card">
+                <div class="mock-project-card__top">
+                  <div class="mock-hex">VN<br>CHECK</div>
+                  <div class="mock-project-card__info">
+                    <h3 data-i18n="projects.p1.title">VN Check</h3>
+                    <p data-i18n="projects.p1.desc">Truy xuất nguồn gốc quốc gia — Blockchain.</p>
+                  </div>
+                </div>
+                <div class="mock-project-card__actions">
+                  <a href="https://vncheck.com" target="_blank" rel="noopener" class="mock-btn mock-btn--green" data-i18n="projects.p1.btn">Truy cập VN Check</a>
+                  <a href="https://vncheck.com" target="_blank" rel="noopener" class="mock-btn-round" aria-label="VN Check"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </article>
+              <article class="mock-panel mock-project-card mock-project-card--blue project-card">
+                <div class="mock-project-card__top">
+                  <div class="mock-hex mock-hex--letter">C</div>
+                  <div class="mock-project-card__info">
+                    <h3 data-i18n="projects.p2.title">Coworking.com.vn</h3>
+                    <p data-i18n="projects.p2.desc">Không gian làm việc linh hoạt.</p>
+                  </div>
+                </div>
+                <div class="mock-project-card__actions">
+                  <a href="https://coworking.com.vn" target="_blank" rel="noopener" class="mock-btn mock-btn--blue" data-i18n="projects.p2.btn">Khám phá Coworking</a>
+                  <a href="https://coworking.com.vn" target="_blank" rel="noopener" class="mock-btn-round" aria-label="Coworking"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </article>
+              <article class="mock-panel mock-project-card mock-project-card--purple project-card">
+                <div class="mock-project-card__top">
+                  <div class="mock-hex"><i class="fa-solid fa-globe"></i></div>
+                  <div class="mock-project-card__info">
+                    <h3 data-i18n="projects.p3.title">Hệ sinh thái 3D</h3>
+                    <p data-i18n="projects.p3.desc">8 thương hiệu GDAT tương tác.</p>
+                  </div>
+                </div>
+                <div class="mock-project-card__actions">
+                  <a href="#ecosystem" class="mock-btn mock-btn--purple" data-i18n="projects.p3.btn">Xem Demo 3D</a>
+                  <a href="#ecosystem" class="mock-btn-round" aria-label="Demo 3D"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="mock-bottom-grid">
+            <article class="mock-panel mock-report">
+              <div class="mock-report__copy">
+                <h3 data-i18n="report.title">Báo cáo Thường niên 2025</h3>
+                <p data-i18n="report.desc">Kết quả kinh doanh &amp; cam kết ESG.</p>
+                <a href="#" class="mock-btn mock-btn--outline" style="margin-top:0.75rem;" data-i18n="report.btn"><i class="fa-solid fa-download"></i> Tải Báo cáo PDF</a>
+              </div>
+              <div class="mock-report__visual" aria-hidden="true">
+                <div class="mock-book-3d">ANNUAL<br>REPORT<br>2025</div>
+              </div>
+            </article>
+            <article class="mock-panel mock-partners">
+              <div class="mock-partners__copy">
+                <h3 data-i18n="partners.title">Đối tác chiến lược &amp; Khách hàng</h3>
+                <p data-i18n="partners.desc">Đồng hành chuyển đổi số.</p>
+                <div class="mock-partner-tags">
+                  <span class="mock-partner-tag">VIN GROUP</span>
+                  <span class="mock-partner-tag">SOJITZ</span>
+                  <span class="mock-partner-tag">TTC</span>
+                  <span class="mock-partner-tag">VN CHECK</span>
+                  <span class="mock-partner-tag">SOW.</span>
+                  <span class="mock-partner-tag">G6</span>
+                  <span class="mock-partner-tag mock-partner-tag--more">+</span>
+                </div>
+              </div>
+              <div class="mock-partners__visual" aria-hidden="true">
+                <i class="fa-solid fa-handshake mock-handshake-3d"></i>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-3d mock-section" id="esg">
+        <div class="container">
+          <div class="mock-panel mock-esg">
+            <div class="mock-esg__inner esg-content">
+              <span class="mock-badge">ESG</span>
+              <h2 data-i18n="esg.title">Phát triển Bền vững &amp; ESG</h2>
+              <p data-i18n="esg.text">Tài chính xanh, Net-Zero, báo cáo bền vững cho SME.</p>
+              <a href="#" class="mock-btn mock-btn--green" data-i18n="esg.btn"><i class="fa-solid fa-file-lines"></i> Đọc Báo cáo ESG</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-3d mock-section" id="news">
+        <div class="container">
+          <span class="mock-badge"><i class="fa-solid fa-circle"></i> <span data-i18n="news.label">Tin tức</span></span>
+          <h2 class="mock-heading" data-i18n="news.title">Tin tức nổi bật</h2>
+          <div class="mock-news-grid">
+            <article class="mock-panel mock-news-card mock-news-card--green">
+              <div class="mock-news-card__img"><i class="fa-solid fa-brain"></i></div>
+              <div class="mock-news-card__body">
+                <div class="mock-news-card__tag" data-i18n="news.n1.tag">Chuyên gia</div>
+                <h3 data-i18n="news.n1.title">ML trong Logistics</h3>
+                <p data-i18n="news.n1.desc">Dự báo nhu cầu chuỗi cung ứng.</p>
+              </div>
+            </article>
+            <article class="mock-panel mock-news-card mock-news-card--blue">
+              <div class="mock-news-card__img"><i class="fa-solid fa-building"></i></div>
+              <div class="mock-news-card__body">
+                <div class="mock-news-card__tag" data-i18n="news.n2.tag">Nội bộ</div>
+                <h3 data-i18n="news.n2.title">VP Đà Nẵng</h3>
+                <p data-i18n="news.n2.desc">Mở rộng mạng lưới ASEAN.</p>
+              </div>
+            </article>
+            <article class="mock-panel mock-news-card mock-news-card--orange">
+              <div class="mock-news-card__img"><i class="fa-solid fa-scale-balanced"></i></div>
+              <div class="mock-news-card__body">
+                <div class="mock-news-card__tag" data-i18n="news.n3.tag">Pháp lý</div>
+                <h3 data-i18n="news.n3.title">EUDR &amp; Blockchain</h3>
+                <p data-i18n="news.n3.desc">Tuân thủ xuất khẩu nông sản EU.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer mock-footer" id="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <a href="index.html" class="logo"><div class="logo-icon"><i class="fa-solid fa-dragon"></i></div><div class="logo-text">GDAT GROUP<span>DIGITAL ECOSYSTEM</span></div></a>
+              <p data-i18n="footer.tagline">Kiến tạo hạ tầng số — vươn tầm toàn cầu.</p>
+            </div>
+            <div class="footer-col">
+              <h4 data-i18n="footer.contact">Liên hệ</h4>
+              <p data-i18n="footer.address">258 Võ Chí Công, Hà Nội</p>
+              <a href="tel:1900xxxx">Hotline: 1900 xxxx</a>
+              <a href="mailto:support@gdatgroup.vn">support@gdatgroup.vn</a>
+            </div>
+            <div class="footer-col">
+              <h4 data-i18n="footer.links">Liên kết</h4>
+              <a href="about.html">Về chúng tôi</a>
+              <a href="#" data-i18n="footer.terms">Điều khoản</a>
+              <a href="#" data-i18n="footer.privacy">Bảo mật</a>
+            </div>
+            <div class="footer-col">
+              <h4 data-i18n="footer.newsletter">Bản tin</h4>
+              <form class="newsletter-form" onsubmit="event.preventDefault();"><input type="email" required data-i18n-placeholder="footer.newsletterPh" placeholder="Email" /><button type="submit" data-i18n="footer.subscribe">Đăng ký</button></form>
+              <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#"><i class="fa-solid fa-comment"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom"><span data-i18n="footer.copy">© 2026 GDAT Group.</span></div>
+        </div>
+      </footer>
+
+      </div><!-- /.page-sections-inner -->
+    </div><!-- /.page-sections -->
+
+  </main>
+
+  <button class="ai-assistant" type="button" aria-label="AI"><span class="ai-tooltip" data-i18n="ai.tooltip">Trợ lý AI</span><i class="fa-solid fa-dragon"></i></button>
+
+  <script>
+    // Tạo sao nhấp nháy ngẫu nhiên
+    (function () {
+      const box = document.getElementById('twinkleStars');
+      for (let i = 0; i < 80; i++) {
+        const s = document.createElement('span');
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top  = Math.random() * 100 + '%';
+        s.style.setProperty('--d', (2 + Math.random() * 4) + 's');
+        s.style.setProperty('--delay', (Math.random() * 5) + 's');
+        s.style.setProperty('--o', (0.3 + Math.random() * 0.7).toFixed(2));
+        const size = 1 + Math.random() * 2;
+        s.style.width = s.style.height = size + 'px';
+        box.appendChild(s);
+      }
+    })();
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+  const LOCAL_PLANETS = 'assets/planets/';
+
+  const PLANET_CONFIG = {
+    earth:   { label: 'Trái Đất',       localMap: 'earth_atmos_2048.jpg', bump: 'earth_normal_2048.jpg', spec: 'earth_specular_2048.jpg', clouds: 'earth_clouds_1024.png' },
+    jupiter: { label: 'Sao Mộc' },
+    mercury: { label: 'Sao Thủy' },
+    venus:   { label: 'Sao Kim' },
+    mars:    { label: 'Sao Hỏa' },
+    saturn:  { label: 'Sao Thổ',        hasRing: true },
+    uranus:  { label: 'Sao Thiên Vương', hasThinRing: true },
+    neptune: { label: 'Sao Hải Vương' },
+  };
+
+  const ITEMS = [
+    { title: 'Sow.', desc: 'Nền tảng nông nghiệp số & truy xuất nguồn gốc thông minh.', logo: 'assets/logos/sow.png', glow: '#5599ff', planet: 'earth' },
+    { title: 'G6', desc: 'Giải pháp công nghệ đa lĩnh vực — AI, IoT & chuyển đổi số.', logo: 'assets/logos/g6.png', glow: '#ffaa55', planet: 'jupiter' },
+    { title: 'VN Check', desc: 'Nền tảng truy xuất nguồn gốc quốc gia, chống hàng giả bằng Blockchain.', logo: 'assets/logos/vncheck.png', glow: '#cccccc', planet: 'mercury' },
+    { title: 'VDS — Vietnam Digital Solutions', desc: 'Giải pháp số hóa toàn diện cho doanh nghiệp & chính phủ.', logo: 'assets/logos/vds.png', glow: '#ffcc88', planet: 'venus' },
+    { title: 'Bất động sản Xanh', desc: 'Phát triển nhà ở & bất động sản bền vững, thân thiện môi trường.', logo: 'assets/logos/house.png', glow: '#ff6644', planet: 'mars' },
+    { title: 'Marketing Mix', desc: 'Comprehensive Business Solutions — tư vấn & marketing tổng thể.', logo: 'assets/logos/marketing-mix.png', glow: '#ddbb66', planet: 'saturn' },
+    { title: 'GreenChain', desc: 'Liên kết chuỗi cung ứng xanh — truy xuất, logistics & chứng nhận carbon.', logo: 'assets/logos/greenchain.png', logoText: 'GC', logoColor: '#2ab8c8', glow: '#44ccdd', planet: 'uranus' },
+    { title: 'SmartCity VN', desc: 'Đô thị thông minh — IoT, năng lượng tái tạo & quản lý đô thị số.', logo: 'assets/logos/smartcity.png', logoText: 'SC', logoColor: '#3366cc', glow: '#4488ee', planet: 'neptune' },
+  ];
+
+  const COUNT = ITEMS.length;
+  const RADIUS = 5.5;
+  const STEP = (Math.PI * 2) / COUNT;
+  const SCALE_MIN = 0.38;
+  const SCALE_MAX = 1.15;
+  const AUTO_MS = 4500;
+  const CAROUSEL_SMOOTH = 2.25;   // tốc độ chuyển chậm, tự nhiên giữa các hành tinh
+  const TRANSITION_MS = 2250;     // thời gian hoàn tất 1 lần chuyển (~2.25s)
+  const DRAG_THRESHOLD = 70;
+  const SPHERE_ROT_SPEED = 0.55; // rad/s — tự quay vừa phải
+  const CLICK_MOVE_THRESHOLD = 8; // px — dưới ngưỡng = click, không phải kéo
+  const ORBIT_TILT = THREE.MathUtils.degToRad(22.5);
+  const PLANET_LIFT = 6.8; // đẩy cụm hành tinh lên (bù góc nghiêng 22.5°)
+  const VIEW_SHIFT_Y = 0.16; // dịch khung nhìn lên ~16% màn hình — tách khỏi tiêu đề
+
+  function hexToRgb(hex) {
+    const n = parseInt(hex.replace('#', ''), 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+
+  function rnd(seed) {
+    const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  // ── Tạo hành tinh thật (texture NASA / Three.js) ──
+  const texLoader = new THREE.TextureLoader();
+
+  function loadTex(url) {
+    return new Promise((resolve) => {
+      texLoader.load(url, (t) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 8;
+        resolve(t);
+      }, undefined, () => resolve(null));
+    });
+  }
+
+  function noise2(lon, lat, seed) {
+    return (
+      Math.sin(lon * 3.1 + seed) * 0.35 +
+      Math.sin(lon * 7.3 + lat * 4.2 + seed * 2) * 0.25 +
+      Math.sin(lat * 11.5 + seed * 1.7) * 0.2 +
+      Math.sin(lon * 15 + lat * 9 + seed * 3) * 0.12
+    );
+  }
+
+  function crater(lon, lat, clon, clat, size) {
+    const d = Math.acos(
+      Math.sin(lat) * Math.sin(clat) +
+      Math.cos(lat) * Math.cos(clat) * Math.cos(lon - clon)
+    );
+    return Math.max(0, 1 - d / size);
+  }
+
+  function mix(c1, c2, t) {
+    return [
+      c1[0] + (c2[0] - c1[0]) * t,
+      c1[1] + (c2[1] - c1[1]) * t,
+      c1[2] + (c2[2] - c1[2]) * t,
+    ];
+  }
+
+  // Texture equirectangular 2:1 — bọc đúng lên SphereGeometry
+  function createProceduralPlanetTexture(type) {
+    const W = 1024, H = 512;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(W, H);
+    const d = img.data;
+
+    const craters = Array.from({ length: 40 }, (_, i) => ({
+      lon: rnd(i * 1.7) * Math.PI * 2,
+      lat: (rnd(i * 2.3) - 0.5) * Math.PI * 0.85,
+      size: 0.04 + rnd(i * 3.1) * 0.1,
+    }));
+
+    for (let y = 0; y < H; y++) {
+      const lat = Math.PI / 2 - (y / H) * Math.PI;
+      for (let x = 0; x < W; x++) {
+        const lon = (x / W) * Math.PI * 2 - Math.PI;
+        let rgb;
+
+        if (type === 'earth') {
+          const n = noise2(lon, lat, 1.2);
+          const land = n > 0.05 ? 1 : 0;
+          const ice = Math.abs(lat) > 1.2 ? 1 : 0;
+          const ocean = [20, 80, 160];
+          const green = [34, 120, 55];
+          const brown = [100, 75, 40];
+          const white = [230, 240, 250];
+          rgb = land ? mix(brown, green, 0.5 + n * 0.5) : ocean;
+          if (land && n > 0.35) rgb = mix(rgb, green, 0.6);
+          if (ice) rgb = mix(rgb, white, 0.85);
+
+        } else if (type === 'jupiter') {
+          const band = Math.sin(lat * 10 + Math.sin(lon * 2.5) * 1.2) * 0.5 + 0.5;
+          const c1 = [180, 130, 85];
+          const c2 = [220, 185, 140];
+          const c3 = [140, 90, 55];
+          rgb = mix(mix(c3, c1, band), c2, Math.sin(lat * 20) * 0.5 + 0.5);
+          const spot = crater(lon, lat, 0.8, -0.35, 0.35);
+          if (spot > 0.2) rgb = mix(rgb, [190, 60, 35], spot * 0.9);
+
+        } else if (type === 'mercury') {
+          const base = [130, 125, 118];
+          const dark = [70, 68, 62];
+          let shade = noise2(lon, lat, 2.5) * 0.3;
+          craters.forEach((c) => { shade -= crater(lon, lat, c.lon, c.lat, c.size) * 0.55; });
+          rgb = mix(base, dark, 0.35 - shade);
+
+        } else if (type === 'venus') {
+          const swirl = Math.sin(lon * 3 + lat * 5 + noise2(lon, lat, 0.5) * 2) * 0.5 + 0.5;
+          rgb = mix([210, 170, 90], [240, 210, 130], swirl);
+          rgb = mix(rgb, [200, 140, 60], noise2(lon, lat, 1.8) * 0.15 + 0.1);
+
+        } else if (type === 'mars') {
+          const n = noise2(lon, lat, 3.3);
+          const rust = [180, 75, 45];
+          const dark = [100, 40, 25];
+          const dust = [210, 120, 70];
+          rgb = mix(mix(dark, rust, 0.55 + n * 0.3), dust, Math.max(0, n - 0.2));
+          if (Math.abs(lat) > 1.25) rgb = mix(rgb, [240, 230, 220], 0.5);
+
+        } else if (type === 'saturn') {
+          const band = Math.sin(lat * 14 + noise2(lon, lat, 0.8)) * 0.5 + 0.5;
+          rgb = mix([200, 175, 120], [235, 220, 180], band);
+
+        } else if (type === 'uranus') {
+          const band = Math.sin(lat * 6 + noise2(lon, lat, 1.1) * 2) * 0.5 + 0.5;
+          rgb = mix(mix([90, 150, 170], [120, 185, 195], band), [160, 210, 215], noise2(lon, lat, 2) * 0.2 + 0.4);
+
+        } else if (type === 'neptune') {
+          const band = Math.sin(lat * 8 + lon * 2 + noise2(lon, lat, 0.9)) * 0.5 + 0.5;
+          rgb = mix(mix([25, 55, 140], [45, 95, 190], band), [70, 130, 220], noise2(lon, lat, 1.5) * 0.15);
+          const storm = crater(lon, lat, -1.2, -0.5, 0.25);
+          if (storm > 0.15) rgb = mix(rgb, [180, 200, 255], storm * 0.7);
+
+        } else {
+          rgb = [100, 100, 100];
+        }
+
+        const i = (y * W + x) * 4;
+        d[i]     = Math.min(255, Math.max(0, rgb[0]));
+        d[i + 1] = Math.min(255, Math.max(0, rgb[1]));
+        d[i + 2] = Math.min(255, Math.max(0, rgb[2]));
+        d[i + 3] = 255;
+      }
+    }
+
+    ctx.putImageData(img, 0, 0);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    return tex;
+  }
+
+  function createBadgeLogo(text, bgHex) {
+    const S = 256;
+    const canvas = document.createElement('canvas');
+    canvas.width = S;
+    canvas.height = S;
+    const ctx = canvas.getContext('2d');
+    const { r, g, b } = hexToRgb(bgHex);
+    const grad = ctx.createRadialGradient(S / 2, S / 2, 8, S / 2, S / 2, S / 2);
+    grad.addColorStop(0, `rgb(${Math.min(255, r + 40)},${Math.min(255, g + 40)},${Math.min(255, b + 40)})`);
+    grad.addColorStop(1, `rgb(${r},${g},${b})`);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(S / 2, S / 2, S / 2 - 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 88px Orbitron, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, S / 2, S / 2 + 4);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  function createSaturnRingTexture() {
+    const S = 512;
+    const canvas = document.createElement('canvas');
+    canvas.width = S;
+    canvas.height = S;
+    const ctx = canvas.getContext('2d');
+    const cx = S / 2;
+    for (let r = 80; r < 250; r++) {
+      const t = (r - 80) / 170;
+      const alpha = (0.15 + Math.sin(r * 0.15) * 0.12 + Math.sin(r * 0.04) * 0.08) * (1 - t * 0.3);
+      ctx.strokeStyle = `rgba(210,185,140,${alpha})`;
+      ctx.lineWidth = 2 + Math.sin(r * 0.08) * 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cx, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  async function getPlanetTextures(planet) {
+    const cfg = PLANET_CONFIG[planet];
+    let map = null, bump = null, spec = null, clouds = null, ringTex = null;
+
+    const remote = 'https://threejs.org/examples/textures/planets/';
+    if (cfg.localMap) {
+      map = await loadTex(LOCAL_PLANETS + cfg.localMap) || await loadTex(remote + cfg.localMap);
+      if (cfg.bump) bump = await loadTex(LOCAL_PLANETS + cfg.bump) || await loadTex(remote + cfg.bump);
+      if (cfg.spec) spec = await loadTex(LOCAL_PLANETS + cfg.spec) || await loadTex(remote + cfg.spec);
+      if (cfg.clouds) clouds = await loadTex(LOCAL_PLANETS + cfg.clouds) || await loadTex(remote + cfg.clouds);
+    }
+
+    if (!map) map = createProceduralPlanetTexture(planet);
+    if (cfg.hasRing) ringTex = createSaturnRingTexture();
+    else if (cfg.hasThinRing) ringTex = createSaturnRingTexture();
+
+    return { map, bump, spec, clouds, ringTex, thinRing: !!cfg.hasThinRing };
+  }
+
+  function baseAngle(i) { return i * STEP; }
+  function snapAngle(i) { return -baseAngle(i); }
+
+  async function buildPlanet(item, i) {
+    const [textures, logoFromFile] = await Promise.all([
+      getPlanetTextures(item.planet),
+      item.logo ? loadTex(item.logo) : Promise.resolve(null),
+    ]);
+    const { map, bump, spec, clouds, ringTex, thinRing } = textures;
+    const logoTex = logoFromFile || (item.logoText
+      ? createBadgeLogo(item.logoText, item.logoColor || item.glow)
+      : null);
+
+    const a = baseAngle(i);
+    const holder = new THREE.Group();
+    holder.userData.index = i;
+    holder.userData.baseAngle = a;
+    holder.position.set(Math.sin(a) * RADIUS, 0, Math.cos(a) * RADIUS);
+
+    const visual = new THREE.Group();
+    holder.add(visual);
+
+    const spinGroup = new THREE.Group();
+    visual.add(spinGroup);
+
+    const planetMat = new THREE.MeshPhongMaterial({
+      map,
+      bumpMap: bump || undefined,
+      bumpScale: bump ? 0.08 : 0.04,
+      specularMap: spec || undefined,
+      specular: new THREE.Color(item.planet === 'earth' ? 0x333333 : 0x111111),
+      shininess: item.planet === 'earth' ? 20 : 8,
+      color: 0xffffff,
+    });
+
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 72, 72), planetMat);
+    spinGroup.add(sphere);
+
+    // Lưu mảng mesh để raycast cả mây/vành đai
+    holder.userData.hitMeshes = [sphere];
+
+    // Mây (Trái Đất)
+    if (clouds) {
+      const cloudMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1.018, 72, 72),
+        new THREE.MeshPhongMaterial({
+          map: clouds, transparent: true, opacity: 0.85,
+          depthWrite: false, blending: THREE.NormalBlending,
+        })
+      );
+      spinGroup.add(cloudMesh);
+      holder.userData.clouds = cloudMesh;
+      holder.userData.hitMeshes.push(cloudMesh);
+    }
+
+    // Vành đai (Sao Thổ / Sao Thiên Vương)
+    if (ringTex) {
+      const inner = thinRing ? 1.28 : 1.35;
+      const outer = thinRing ? 1.75 : 2.15;
+      const satRing = new THREE.Mesh(
+        new THREE.RingGeometry(inner, outer, 96),
+        new THREE.MeshBasicMaterial({
+          map: ringTex, side: THREE.DoubleSide,
+          transparent: true, opacity: thinRing ? 0.55 : 0.88, depthWrite: false,
+        })
+      );
+      satRing.rotation.x = Math.PI / 2;
+      spinGroup.add(satRing);
+      holder.userData.hitMeshes.push(satRing);
+    }
+
+    // Khí quyển mỏng
+    const atmosColors = { earth: 0x4488ff, venus: 0xffcc66, uranus: 0x88ddff, neptune: 0x3366cc };
+    if (atmosColors[item.planet]) {
+      const atmos = new THREE.Mesh(
+        new THREE.SphereGeometry(1.06, 48, 48),
+        new THREE.MeshBasicMaterial({
+          color: atmosColors[item.planet],
+          transparent: true, opacity: item.planet === 'neptune' ? 0.09 : 0.07,
+          side: THREE.BackSide, depthWrite: false,
+        })
+      );
+      visual.add(atmos);
+    }
+
+    // Glow nhẹ
+    const { r: gr, g: gg, b: gb } = hexToRgb(item.glow);
+    const halo = new THREE.Mesh(
+      new THREE.SphereGeometry(1.1, 32, 32),
+      new THREE.MeshBasicMaterial({
+        color: new THREE.Color(`rgb(${gr},${gg},${gb})`),
+        transparent: true, opacity: 0.05,
+        side: THREE.BackSide, depthWrite: false,
+      })
+    );
+    visual.add(halo);
+
+    // Logo nhỏ — không che mặt hành tinh
+    if (logoTex) {
+      const logoBadge = new THREE.Mesh(
+        new THREE.CircleGeometry(0.18, 48),
+        new THREE.MeshBasicMaterial({
+          map: logoTex, transparent: true,
+          depthWrite: false, opacity: 0.88,
+        })
+      );
+      logoBadge.position.z = 1.04;
+      visual.add(logoBadge);
+      holder.userData.logoBadge = logoBadge;
+    }
+
+    holder.userData.visual = visual;
+    holder.userData.spinGroup = spinGroup;
+    holder.userData.sphere = sphere;
+    holder.userData.halo = halo;
+    holder.userData.data = item;
+    holder.userData.spinY = SPHERE_ROT_SPEED * (0.9 + rnd(i * 3.1) * 0.25);
+
+    return holder;
+  }
+
+  // ── DOM ──
+  const wrap = document.getElementById('canvas-wrap');
+  const loader = document.getElementById('loader');
+  const titleMain = document.getElementById('titleMain');
+  const titleDesc = document.getElementById('titleDesc');
+  const dotsEl = document.getElementById('dots');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+
+  let activeIndex = 0;
+  let carouselAngle = 0;
+  let targetAngle = 0;
+  let isDragging = false;
+  let dragStartX = 0, dragStartY = 0;
+  let dragBaseIndex = 0;
+  const CAM_LOOK_Y = PLANET_LIFT + 0.5;
+  const CAM_ELEV = PLANET_LIFT - 1.0;
+  let camElev = CAM_ELEV;
+  let targetCamElev = CAM_ELEV;
+  let camPitch = 0;
+  let targetCamPitch = 0;
+  let autoPlay = true;
+  let lastActive = -1;
+  let autoTimer = null;
+  let isAnimating = false;
+  let pointerMoved = false;
+  let clickMeshes = [];
+
+  const raycaster = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.35;
+  wrap.appendChild(renderer.domElement);
+
+  function resizeCanvas() {
+    const w = wrap.clientWidth || window.innerWidth;
+    const h = wrap.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+    applyViewOffset();
+  }
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / wrap.clientHeight, 0.1, 200);
+  camera.position.set(0, CAM_ELEV, 15);
+
+  function applyViewOffset() {
+    const w = wrap.clientWidth || window.innerWidth;
+    const h = wrap.clientHeight || window.innerHeight;
+    const oy = Math.round(h * VIEW_SHIFT_Y);
+    camera.setViewOffset(w, h, 0, oy, w, h);
+    camera.updateProjectionMatrix();
+  }
+  resizeCanvas();
+
+  scene.add(new THREE.AmbientLight(0x556688, 0.65));
+  const key = new THREE.DirectionalLight(0xffffff, 2.0);
+  key.position.set(5, 4, 8);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x99bbee, 0.45);
+  rim.position.set(-5, 1, -4);
+  scene.add(rim);
+  const back = new THREE.DirectionalLight(0x445566, 0.25);
+  back.position.set(0, -3, -6);
+  scene.add(back);
+
+  const carouselRig = new THREE.Group();
+  carouselRig.position.y = PLANET_LIFT;
+  scene.add(carouselRig);
+
+  const carousel = new THREE.Group();
+  carousel.rotation.x = ORBIT_TILT;
+  carouselRig.add(carousel);
+
+  const holders = [];
+
+  Promise.all(ITEMS.map((data, i) => buildPlanet(data, i)))
+    .then(planets => {
+      planets.forEach((holder) => {
+        carousel.add(holder);
+        holders.push(holder);
+        clickMeshes.push({ meshes: holder.userData.hitMeshes, index: holder.userData.index });
+      });
+      loader.classList.add('done');
+    });
+
+  setTimeout(() => loader.classList.add('done'), 5000);
+
+  ITEMS.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'dot' + (i === 0 ? ' active' : '');
+    b.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(b);
+  });
+
+  function goTo(index) {
+    const next = ((index % COUNT) + COUNT) % COUNT;
+    if (next === activeIndex && Math.abs(carouselAngle - snapAngle(next)) < 0.02) return;
+    activeIndex = next;
+    targetAngle = snapAngle(activeIndex);
+    isAnimating = true;
+    lastActive = activeIndex;
+    updateTitle(activeIndex);
+    dotsEl.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('active', j === activeIndex));
+    resetAuto();
+    setTimeout(() => { isAnimating = false; }, TRANSITION_MS);
+  }
+
+  function goNext() { goTo(activeIndex + 1); }
+  function goPrev() { goTo(activeIndex - 1); }
+
+  btnNext.addEventListener('click', goNext);
+  btnPrev.addEventListener('click', goPrev);
+
+  function updateTitle(i) {
+    const d = ITEMS[i];
+    const planetLabel = PLANET_CONFIG[d.planet]?.label || '';
+    titleMain.classList.add('fade');
+    titleDesc.classList.add('fade');
+    setTimeout(() => {
+      titleMain.textContent = d.title;
+      titleDesc.textContent = planetLabel ? `${planetLabel} · ${d.desc}` : d.desc;
+      titleMain.classList.remove('fade');
+      titleDesc.classList.remove('fade');
+    }, 180);
+  }
+
+  function resetAuto() {
+    autoPlay = true;
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => {
+      if (autoPlay && !isDragging && !isAnimating) goNext();
+    }, AUTO_MS);
+  }
+
+  resetAuto();
+
+  function canvasMouse(clientX, clientY) {
+    const rect = wrap.getBoundingClientRect();
+    return {
+      x: ((clientX - rect.left) / rect.width) * 2 - 1,
+      y: -((clientY - rect.top) / rect.height) * 2 + 1,
+    };
+  }
+
+  function pickSphere(clientX, clientY) {
+    const m = canvasMouse(clientX, clientY);
+    mouse.x = m.x;
+    mouse.y = m.y;
+    raycaster.setFromCamera(mouse, camera);
+    const meshes = clickMeshes.flatMap(c => c.meshes);
+    const hits = raycaster.intersectObjects(meshes, false);
+    if (!hits.length) return -1;
+    const hit = clickMeshes.find(c => c.meshes.includes(hits[0].object));
+    return hit ? hit.index : -1;
+  }
+
+  // ── Kéo: ngang = từng bước 1 khối, dọc = nghiêng camera mượt ──
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    pointerMoved = false;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    dragBaseIndex = activeIndex;
+    autoPlay = false;
+    renderer.domElement.setPointerCapture(e.pointerId);
+    renderer.domElement.style.cursor = 'grabbing';
+  });
+
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    if (!isDragging) {
+      const idx = pickSphere(e.clientX, e.clientY);
+      renderer.domElement.style.cursor = idx >= 0 ? 'pointer' : 'grab';
+      return;
+    }
+    const dx = e.clientX - dragStartX;
+    const dy = e.clientY - dragStartY;
+    if (Math.abs(dx) > CLICK_MOVE_THRESHOLD || Math.abs(dy) > CLICK_MOVE_THRESHOLD) {
+      pointerMoved = true;
+    }
+
+    // Ngang: chỉ preview trong phạm vi ±1 bước (không xoay nhanh vô hạn)
+    const clamped = THREE.MathUtils.clamp(dx, -DRAG_THRESHOLD * 1.4, DRAG_THRESHOLD * 1.4);
+    const progress = clamped / DRAG_THRESHOLD; // -1.4 → 1.4
+
+    let fromAngle = snapAngle(dragBaseIndex);
+    let toAngle = fromAngle;
+    if (progress > 0.3) toAngle = snapAngle(dragBaseIndex + 1);
+    else if (progress < -0.3) toAngle = snapAngle(dragBaseIndex - 1);
+
+    const t = THREE.MathUtils.clamp(Math.abs(progress), 0, 1);
+    carouselAngle = THREE.MathUtils.lerp(fromAngle, toAngle, t * 0.85);
+    carousel.rotation.y = carouselAngle;
+
+    // Dọc: nâng/hạ camera mượt
+    targetCamElev = CAM_ELEV - dy * 0.004;
+    targetCamPitch = THREE.MathUtils.clamp(dy * 0.0012, -0.25, 0.25);
+  });
+
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+
+    // Click vào quả cầu → lướt nhẹ nhàng ra giữa
+    if (!pointerMoved) {
+      const idx = pickSphere(e.clientX, e.clientY);
+      if (idx >= 0) {
+        goTo(idx);
+        targetCamElev = CAM_ELEV;
+        targetCamPitch = 0;
+        renderer.domElement.style.cursor = 'grab';
+        setTimeout(() => { autoPlay = true; }, 3000);
+        return;
+      }
+    }
+
+    renderer.domElement.style.cursor = 'grab';
+    const dx = e.clientX - dragStartX;
+
+    if (dx > DRAG_THRESHOLD) goTo(dragBaseIndex + 1);
+    else if (dx < -DRAG_THRESHOLD) goTo(dragBaseIndex - 1);
+    else goTo(dragBaseIndex);
+
+    targetCamElev = CAM_ELEV;
+    targetCamPitch = 0;
+    setTimeout(() => { autoPlay = true; }, 2500);
+  });
+
+  renderer.domElement.style.cursor = 'grab';
+
+  function getFrontness(holder) {
+    const a = holder.userData.baseAngle + carousel.rotation.y;
+    return Math.cos(a);
+  }
+
+  function findActive() {
+    let best = 0, bestScore = -Infinity;
+    holders.forEach((h, i) => {
+      const s = getFrontness(h);
+      if (s > bestScore) { bestScore = s; best = i; }
+    });
+    return best;
+  }
+
+  function damp(current, target, smooth, dt) {
+    return THREE.MathUtils.lerp(current, target, 1 - Math.exp(-smooth * dt));
+  }
+
+  const clock = new THREE.Clock();
+  let heroVisible = true;
+
+  const heroObs = new IntersectionObserver((entries) => {
+    heroVisible = entries[0].isIntersecting;
+  }, { threshold: 0.05 });
+  heroObs.observe(wrap.closest('.hero-ecosystem') || wrap);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!heroVisible) return;
+    const dt = Math.min(clock.getDelta(), 0.05);
+
+    if (!isDragging) {
+      carouselAngle = damp(carouselAngle, targetAngle, CAROUSEL_SMOOTH, dt);
+      carousel.rotation.y = carouselAngle;
+    }
+
+    // Camera mượt khi kéo dọc
+    camElev = damp(camElev, targetCamElev, 6, dt);
+    camPitch = damp(camPitch, targetCamPitch, 6, dt);
+    camera.position.y = camElev;
+    camera.position.z = 15;
+  camera.lookAt(0, CAM_LOOK_Y + camPitch * 2, 0);
+
+    holders.forEach((holder) => {
+      const front = getFrontness(holder);
+      const t = (front + 1) / 2;
+
+      const scale = SCALE_MIN + (SCALE_MAX - SCALE_MIN) * Math.pow(t, 2.2);
+      holder.userData.visual.scale.setScalar(scale);
+
+      const halo = holder.userData.halo;
+      halo.material.opacity = 0.02 + t * 0.12;
+
+      // Tự quay tại chỗ — xoay spinGroup (hành tinh + mây + vành đai)
+      const spin = holder.userData.spinY || SPHERE_ROT_SPEED;
+      if (holder.userData.spinGroup) {
+        holder.userData.spinGroup.rotation.y += dt * spin;
+      }
+      if (holder.userData.clouds) {
+        holder.userData.clouds.rotation.y += dt * spin * 0.18;
+      }
+
+      // Logo luôn hướng camera
+      if (holder.userData.logoBadge) {
+        const badge = holder.userData.logoBadge;
+        const wp = new THREE.Vector3();
+        holder.getWorldPosition(wp);
+        badge.lookAt(camera.position);
+        badge.material.opacity = 0.15 + t * 0.85;
+        badge.scale.setScalar(0.55 + t * 0.5);
+        badge.visible = t > 0.15;
+      }
+    });
+
+    const cur = findActive();
+    if (cur !== lastActive && !isDragging) {
+      lastActive = cur;
+      activeIndex = cur;
+      updateTitle(cur);
+      dotsEl.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('active', j === cur));
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  targetAngle = snapAngle(0);
+  carouselAngle = targetAngle;
+  carousel.rotation.y = carouselAngle;
+
+  window.addEventListener('resize', resizeCanvas);
+  </script>
+  <script type="module">
+    import { initSectionsScroll3D, upgradeCardsToHolo3D, initCardTilt3D, initSectionReveal } from './assets/js/sections-3d.js';
+    import { initVisionShowcase } from './assets/js/vision-planets.js';
+    initSectionsScroll3D(document.getElementById('sections3d'), document.getElementById('pageSections'));
+    upgradeCardsToHolo3D();
+    initCardTilt3D();
+    initSectionReveal();
+    initVisionShowcase(document.getElementById('visionPlanetCanvas'));
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
